@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="MathDrill — luyện tập toán có thời gian: 3 mức khó, câu hỏi sinh ngẫu nhiên, streak. 0-deps vanilla JS.">
+<title>MathDrill — Luyện tập toán</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">🎯</div>
+    <div class="brand-text">
+      <div class="brand-name">MathDrill <span class="badge-ver">v1.0</span></div>
+      <div class="tagline">Luyện toán theo thời gian — quỷ quỷ nhớ lâu</div>
+    </div>
+  </div>
+  <div class="actions">
+    <div class="chip" id="chipBest">🏆 Kỷ lục: —%</div>
+  </div>
+</header>
+
+<!-- level select screen -->
+<section id="screenLevel" class="screen" aria-label="Chọn mức độ">
+  <div class="level-grid">
+    <button class="level-card easy" data-level="easy">
+      <div class="level-emoji">🌱</div>
+      <div class="level-name">Dễ</div>
+      <div class="level-sub">Cộng, trừ, nhân · 0–20</div>
+      <div class="level-best" id="bestEasy">Chưa chơi</div>
+    </button>
+    <button class="level-card medium" data-level="medium">
+      <div class="level-emoji">⚡</div>
+      <div class="level-name">Trung bình</div>
+      <div class="level-sub">Nhân, chia, % · 2–12</div>
+      <div class="level-best" id="bestMedium">Chưa chơi</div>
+    </button>
+    <button class="level-card hard" data-level="hard">
+      <div class="level-emoji">🔥</div>
+      <div class="level-name">Khó</div>
+      <div class="level-sub">Phân số, % · xử lý số lớn</div>
+      <div class="level-best" id="bestHard">Chưa chơi</div>
+    </button>
+  </div>
+  <div class="announce">10 câu trong 60 giây — trả lời nhanh, chính xác</div>
+</section>
+
+<!-- drill screen -->
+<section id="screenDrill" class="screen hidden" aria-label="Ở drill">
+  <div class="drill-head">
+    <button class="btn btn-ghost" id="btnBack">← Mức độ</button>
+    <div class="drill-level-tag" id="drillLevelTag">🌱 Dễ</div>
+    <div class="drill-progress" id="drillProgress">1 / 10</div>
+  </div>
+  <div class="timer-wrap">
+    <div class="timer-bar"><div class="timer-fill" id="timerFill" style="width:100%"></div></div>
+    <div class="timer-text" id="timerText">1:00</div>
+  </div>
+  <div class="problem-card">
+    <div class="problem-top">
+      <span class="problem-count" id="problemCount">Câu 1</span>
+      <span class="problem-streak" id="problemStreak">🔥 0 chuỗi</span>
+    </div>
+    <h2 class="problem-text" id="problemText">—</h2>
+    <form id="answerForm" class="answer-row" novalidate>
+      <input id="answerInput" type="text" inputmode="decimal" autocomplete="off" placeholder="Nhập đáp án..." aria-label="Đáp án">
+      <button type="submit" class="btn btn-primary" id="btnSubmit">Trả lời</button>
+    </form>
+    <div class="answer-feedback" id="answerFeedback"></div>
+  </div>
+</section>
+
+<!-- result screen -->
+<section id="screenResult" class="screen hidden" aria-label="Kết quả">
+  <div class="result-card">
+    <div class="result-emoji" id="resultEmoji">🎉</div>
+    <div class="result-kicker" id="resultKicker">Kết quả</div>
+    <div class="result-big" id="resultScore">—</div>
+    <div class="result-sub" id="resultSub">—</div>
+    <div class="result-stats" id="resultStats"></div>
+    <div class="result-actions">
+      <button class="btn btn-primary" id="btnRetry">🔄 Chơi lại</button>
+      <button class="btn btn-ghost" id="btnLevel">← Đổi mức</button>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  MathDrill v1.0 · lưu localStorage · phím <span class="kbd">Enter</span> gửi · <span class="kbd">Esc</span> thoát
+</footer>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
